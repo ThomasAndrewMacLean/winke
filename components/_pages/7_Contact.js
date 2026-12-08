@@ -87,7 +87,14 @@ const ContactSection = () => {
 
               <T translationKey="email" />
               <span>BTW BE 0899 657 776</span>
-       
+              <br/>
+              <a
+                href="https://winkebesard.be"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Winke Besard - winkebesard.be
+              </a>
             </Address>
           </div>
         </Column>
