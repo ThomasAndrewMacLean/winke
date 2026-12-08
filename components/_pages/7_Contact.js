@@ -81,13 +81,6 @@ const ContactSection = () => {
         <Column>
           <div>
             <Address>
-              <T translationKey="address" />
-
-              <T translationKey="telephone" />
-
-              <T translationKey="email" />
-              <span>BTW BE 0899 657 776</span>
-              <br/>
               <a
                 href="https://winkebesard.be"
                 target="_blank"
@@ -95,6 +88,18 @@ const ContactSection = () => {
               >
                 Winke Besard - winkebesard.be
               </a>
+              <div>
+                <T translationKey="address" />
+              </div>
+              <div>
+                <div>
+                  <T translationKey="telephone" />
+                </div>
+                <div>
+                  <T translationKey="email" />
+                </div>
+              </div>
+              <span>BTW BE 0899 657 776</span>
             </Address>
           </div>
         </Column>
@@ -159,6 +164,23 @@ const Wrap = styled.div`
 const Address = styled.address`
   margin-bottom: 2rem;
   font-style: normal;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+
+  > a,
+  > div,
+  > span {
+    display: block;
+  }
+
+  > * + * {
+    margin-top: 1rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: inherit;
+  }
 `;
 const Form = styled.form``;
 
