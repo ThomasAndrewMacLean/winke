@@ -1,39 +1,36 @@
-import React, { useContext, useState, useEffect, useRef } from 'react';
+import React, { useContext, useMemo, useState, useEffect } from 'react';
 import { Section } from '../../styles';
-import { Caroussel, PageTitle , T} from '../index';
+import { Caroussel, PageTitle } from '../index';
 import { PictureContext, BomenContext } from '../../utils/contexts';
 import styled from 'styled-components';
 import marked from 'marked';
+import { createPortfolio, getImagePath } from '../../utils/portfolio';
 
 const WorkSection = () => {
-  const refModal = useRef(null);
-
-  const ref = useRef(null);
   const bomenRaw = useContext(BomenContext);
   const picsRaw = useContext(PictureContext);
+  const portfolio = useMemo(
+    () => createPortfolio(picsRaw, bomenRaw),
+    [picsRaw, bomenRaw]
+  );
   const pics = [
-    ...picsRaw.filter((x) => x.name && !x.home).sort((a, b) => a.id - b.id),
-    ...bomenRaw.map((b) => {
-      return {
-        id: b.id,
-        name: b.id,
-        description: '',
-        pic: b.pic,
-        category: 'bomen',
-      };
-    }),
+    ...portfolio.workItems,
+    ...portfolio.landArtItems,
+    ...portfolio.commissionedItems,
+    portfolio.drawingsGallery,
+    portfolio.studies,
   ];
-
-  console.log("pics",pics)
-  const [picSelected, setPicSelected] = useState(pics[0].id);
+  const [picSelected, setPicSelected] = useState(pics[0] && pics[0].id);
   const [subSelected, setSubSelected] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const selectedProject = pics.find((project) => project.id === picSelected);
 
   const keyPress = (e) => {
+    if (!selectedProject) return;
     if (
       e.key === 'ArrowRight' &&
-      subSelected !== pics.find((x) => x.id === picSelected).pic.length - 1
+      subSelected !== selectedProject.pic.length - 1
     ) {
       setLoading(true);
       setSubSelected(subSelected + 1);
@@ -48,37 +45,19 @@ const WorkSection = () => {
     return () => {
       document.removeEventListener('keydown', keyPress);
     };
-  }, [subSelected]);
+  }, [subSelected, selectedProject]);
 
-  // useEffect(() => {
-  //   pics.forEach((p) => {
-  //     p.pic.forEach((z) => {
-  //       const i = new Image();
-  //       i.src = z.thumbnails.small.url;
-  //     });
-  //   });
-  // });
-  useEffect(() => {
-    if (refModal && refModal.current) {
-      const temp = new Image();
-      temp.src = '/images/thumbs/' + picSelected + '-' + subSelected;
-
-      temp.onload = () => {
-        setLoading(false);
-      };
-      refModal.current.src =
-        '/images/thumbs/' + picSelected + '-' + subSelected;
-    }
-  }, [fullScreen, subSelected]);
-
-  useEffect(() => {
-    if (ref && ref.current) {
-      ref.current.src = '/images/thumbs/' + picSelected + '-' + subSelected;
-    }
-  }, [picSelected, subSelected]);
   const zoom = () => {
     setFullScreen(true);
   };
+  const selectProject = (project) => {
+    setPicSelected(project.id);
+    setSubSelected(0);
+    setLoading(true);
+  };
+
+  if (!selectedProject) return null;
+
   return (
     <Section>
       {fullScreen && (
@@ -96,8 +75,7 @@ const WorkSection = () => {
                 ←
               </PreviousButton>
             )}
-            {subSelected !==
-              pics.find((x) => x.id === picSelected).pic.length - 1 && (
+            {subSelected !== selectedProject.pic.length - 1 && (
               <NextButton
                 onClick={(e) => {
                   e.preventDefault();
@@ -110,52 +88,27 @@ const WorkSection = () => {
               </NextButton>
             )}
             <Pic
-              ref={refModal}
-              src={'/images/thumbs/small/' + picSelected + '-' + subSelected}
+              src={getImagePath(selectedProject, subSelected, 'thumbs/small')}
+              alt={selectedProject.name}
               imageIsLoading={loading}
+              onLoad={() => setLoading(false)}
             ></Pic>
           </div>
-          {/* <SelectorWrap>
-            {new Array(pics.find((x) => x.id === picSelected).pic.length)
-              .fill(0)
-              .map((_, i) => {
-                return (
-                  <Selector
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      e.preventDefault();
-                      setSubSelected(i);
-                    }}
-                    key={i}
-                    active={i === subSelected}
-                  ></Selector>
-                );
-              })}
-          </SelectorWrap> */}
         </Modal>
       )}
       <PageTitle titleName="workTitle"></PageTitle>
 
-      <Caroussel
-        projects={[
-          ...pics.filter((p) => p.category === 'work'),
-          ...pics.filter((p) => p.category === 'bomen'),
-          ...pics.filter((p) => p.category === 'in opdracht'),
-          ...pics.filter((p) => p.category === 'studies'),
-        ]}
-      />
+      <Caroussel projects={pics} />
       <Big>
         <Uitleg>
-          <h4>{pics.find((x) => x.id === picSelected).name}</h4>
+          <h4>{selectedProject.name}</h4>
           <div
             dangerouslySetInnerHTML={{
-              __html: marked(
-                pics.find((x) => x.id === picSelected).description
-              ),
+              __html: marked(selectedProject.description || ''),
             }}
           ></div>
         </Uitleg>
-        {pics.find((x) => x.id === picSelected).pic.length > 1 && (
+        {selectedProject.pic.length > 1 && (
           <Subs>
             {subSelected !== 0 && (
               <PreviousButton
@@ -170,8 +123,7 @@ const WorkSection = () => {
               </PreviousButton>
             )}
 
-            {subSelected !==
-              pics.find((x) => x.id === picSelected).pic.length - 1 && (
+            {subSelected !== selectedProject.pic.length - 1 && (
               <NextButton
                 style={{ color: 'black' }}
                 onClick={(e) => {
@@ -183,117 +135,69 @@ const WorkSection = () => {
                 →
               </NextButton>
             )}
-            {/* {pics
-              .find((x) => x.id === picSelected)
-              .pic.map((s, i) => {
-                return (
-                  <Sub
-                    active={subSelected === i}
-                    key={i}
-                    onClick={() => setSubSelected(i)}
-                  >
-                    {i + 1}
-                  </Sub>
-                );
-              })} */}
-            {/* <svg
-              onClick={zoom}
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <polyline points="9 21 3 21 3 15"></polyline>
-              <line x1="21" y1="3" x2="14" y2="10"></line>
-              <line x1="3" y1="21" x2="10" y2="14"></line>
-            </svg> */}
           </Subs>
         )}
         <Pic
           onClick={zoom}
-          ref={ref}
-          src={'/images/thumbs/small/' + picSelected + '-' + subSelected}
+          src={getImagePath(selectedProject, subSelected)}
+          alt={selectedProject.name}
+          onLoad={() => setLoading(false)}
+          imageIsLoading={loading}
           loading="lazy"
         ></Pic>
         <Lijst>
           <ul>
-            {pics
-              .filter((p) => p.category === 'work')
-              .map((p, i) => {
-                return (
-                  <Li
-                    active={picSelected === p.id}
-                    onClick={() => {
-                      setPicSelected(p.id);
-                      setSubSelected(0);
-                    }}
-                    key={i}
-                  >
-                    {p.name}
-                  </Li>
-                );
-              })}
-         
-            {bomenRaw.map((p, i) => {
-              return (
-                <Li
-                  active={picSelected === p.id}
-                  onClick={() => {
-                    setPicSelected(p.id);
-                    setSubSelected(0);
-                  }}
-                  key={i}
-                   
-                >
-                  <T translationKey={p.id}></T>
-                 
-                </Li>
-              );
-            })}
+            {portfolio.workItems.map((project) => (
+              <Li
+                active={picSelected === project.id}
+                onClick={() => selectProject(project)}
+                key={project.id}
+              >
+                {project.name}
+              </Li>
+            ))}
+            {portfolio.landArtItems.map((project, index) => (
+              <Li
+                active={picSelected === project.id}
+                onClick={() => selectProject(project)}
+                key={project.id}
+                separated={index === 0}
+              >
+                {project.name}
+              </Li>
+            ))}
           </ul>
 
           <ul>
-            {pics
-              .filter((p) => p.category === 'in opdracht')
-              .map((p, i) => {
-                return (
-                  <Li
-                    active={picSelected === p.id}
-                    onClick={() => {
-                      setPicSelected(p.id);
-                      setSubSelected(0);
-                    }}
-                    key={i}
-                  >
-                    {p.name}
-                  </Li>
-                );
-              })}
+            {portfolio.commissionedItems.map((project, index) => (
+              <Li
+                active={picSelected === project.id}
+                onClick={() => selectProject(project)}
+                key={project.id}
+                separated={index === 0}
+              >
+                {project.name}
+              </Li>
+            ))}
+            {/* <Li disabled separated>
+              Merho
+            </Li> */}
           </ul>
 
           <ul>
-            {pics
-              .filter((p) => p.category === 'studies')
-              .map((p, i) => {
-                return (
-                  <Li
-                    active={picSelected === p.id}
-                    onClick={() => {
-                      setPicSelected(p.id);
-                      setSubSelected(0);
-                    }}
-                    key={i}
-                  >
-                    {p.name}
-                  </Li>
-                );
-              })}
+            <Li
+              active={picSelected === portfolio.drawingsGallery.id}
+              onClick={() => selectProject(portfolio.drawingsGallery)}
+              separated
+            >
+              Drawings
+            </Li>
+            <Li
+              active={picSelected === portfolio.studies.id}
+              onClick={() => selectProject(portfolio.studies)}
+            >
+              Studies
+            </Li>
           </ul>
         </Lijst>
       </Big>
@@ -347,6 +251,9 @@ const NextButton = styled.button`
 const Li = styled.li`
   font-weight: ${(props) => props.active && 'bold'};
   color: ${(props) => props.active && 'black'};
+  margin-top: ${(props) => props.separated && '1.75rem'};
+  cursor: ${(props) => !props.disabled && 'pointer'};
+  opacity: ${(props) => props.disabled && 0.6};
 `;
 // const Sub = styled.p`
 //   color: ${(props) => props.active && 'black'};

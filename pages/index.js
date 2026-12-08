@@ -11,6 +11,7 @@ import {
  
 } from '../components';
 import { getDataFromAirtable } from '../utils';
+import { cvText } from '../utils/cv';
 import {
   TranslationContext,
   PictureContext,
@@ -19,10 +20,17 @@ import {
 import PropTypes from 'prop-types';
 
 const IndexPage = ({ translations, pics, projects }) => {
+  const updatedTranslations = translations.map((translation) =>
+    translation.id === 'cvText'
+      ? { ...translation, NL: cvText }
+      : translation
+  );
   return (
     <BomenContext.Provider value={projects}>
       <PictureContext.Provider value={pics.filter((p) => p.name)}>
-        <TranslationContext.Provider value={translations.filter((x) => x.id)}>
+        <TranslationContext.Provider
+          value={updatedTranslations.filter((x) => x.id)}
+        >
           <Layout>
             <Head>
               <title>Winke</title>

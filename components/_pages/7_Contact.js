@@ -8,8 +8,6 @@ const ContactSection = () => {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
 
-  const [emailMailing, setEmailMailing] = useState('');
-  const [addedToMailing, setAddedToMailing] = useState(false);
   const [sentMessage, setSentMessage] = useState(false);
   const sendMessage = (e) => {
     e.preventDefault();
@@ -24,25 +22,9 @@ const ContactSection = () => {
     });
   };
 
-  const addMailing = (e) => {
-    e.preventDefault();
-    setAddedToMailing(true);
-    fetch(
-      'https://us-central1-winke-281620.cloudfunctions.net/addToMailingList',
-      {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: emailMailing }),
-      }
-    );
-  };
   return (
     <Section>
       <PageTitle titleName="contactTitle"></PageTitle>
-      <T translationKey="contactText" />
       <Wrap>
         <Column>
           {sentMessage ? (
@@ -104,31 +86,16 @@ const ContactSection = () => {
               <T translationKey="telephone" />
 
               <T translationKey="email" />
-              <T translationKey="btwnummer" />
+              <span>BTW BE 0899 657 776</span>
+              <a
+                href="https://winkebesard.be"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Winke Besard - winkebesard.be
+              </a>
             </Address>
           </div>
-
-          <T translationKey="mailinglist" />
-          {addedToMailing ? (
-            <Thanks>Thank you!</Thanks>
-          ) : (
-            <FormMailingList onSubmit={addMailing}>
-              <div className="input-wrap">
-                <label htmlFor="emailmailing">
-                  <T translationKey="mailinglistLabel" />
-                </label>
-                <input
-                  value={emailMailing}
-                  onChange={(e) => setEmailMailing(e.target.value)}
-                  required
-                  type="email"
-                  name="emailmailing"
-                  id="emailmailing"
-                />
-              </div>
-              <input type="submit" value="Send" />
-            </FormMailingList>
-          )}
         </Column>
       </Wrap>
     </Section>
@@ -188,10 +155,6 @@ const Wrap = styled.div`
   }
 `;
 
-const FormMailingList = styled.form`
-  /* NEEDS TO BE 7PX SO IT ALIGNS WITH THE MESSAGE TEXTAREA */
-  margin-top: 7px;
-`;
 const Address = styled.address`
   margin-bottom: 2rem;
   font-style: normal;

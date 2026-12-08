@@ -83,11 +83,13 @@ const Caroussel = ({ projects }) => {
         <div ref={firstRef}></div>
         <PictureContext.Provider value={projects}>
           {projects.map((project) =>
-            project.pic.map((_, imageIndex) => (
+            project.pic.map((photo, imageIndex) => (
               <ScrollItem key={`${project.id}-${imageIndex}`}>
                 <Image
                   imageId={project.id.toString()}
                   imageIndex={imageIndex}
+                  imageSourceId={photo.sourceId}
+                  imageSourceIndex={photo.sourceIndex}
                   showName
                 ></Image>
               </ScrollItem>
@@ -117,7 +119,6 @@ const ScrollWrapper = styled.div`
   margin-left: calc(-50vw + 300px + 175px);
   width: calc(100vw - 175px);
   position: relative;
-  height: calc(100vh - 14rem);
   @media (max-width: ${(props) => props.theme.medium}) {
     margin-left: -10vw;
     width: 100vw;
@@ -135,7 +136,8 @@ const NextButton = styled.button`
   font-weight: 100;
   right: 0;
   padding: 20px;
-  top: 50%;
+  top: calc((100vh - 14rem) / 2);
+  transform: translateY(-50%);
   outline: none;
   font-size: 2rem;
   opacity: 0.8;
@@ -158,7 +160,8 @@ const PreviousButton = styled.button`
   padding: 20px;
   font-weight: 100;
   left: 0;
-  top: 50%;
+  top: calc((100vh - 14rem) / 2);
+  transform: translateY(-50%);
   outline: none;
   font-size: 2rem;
   opacity: 0.8;
@@ -174,7 +177,6 @@ const Scroll = styled.ul`
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
   overflow-x: scroll;
 
   /* padding-left: 100px; */
@@ -194,8 +196,7 @@ const Scroll = styled.ul`
 const ScrollItem = styled.li`
   padding: 0;
   flex: none;
-  div {
-    height: 100%;
+  > div {
     scroll-snap-align: start;
     width: calc(100vw - 175px);
 
@@ -205,7 +206,8 @@ const ScrollItem = styled.li`
     }
   }
   img {
-    height: 100%;
+    display: block;
+    height: calc(100vh - 14rem);
     object-fit: contain;
     width: 100%;
   }

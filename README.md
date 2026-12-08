@@ -33,3 +33,5 @@ TODO:
 The mobile work carousel includes every image from the desktop galleries, in
 desktop list order: work, project galleries, commissioned work, then studies.
 Images within each gallery retain their original order.
+Each mobile image always shows its title and description underneath, without
+requiring a tap.
