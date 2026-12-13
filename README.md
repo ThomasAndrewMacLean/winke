@@ -5,7 +5,6 @@ to deploy you sould run npm run deploy and then push it
 Create a airtable, with base NEXT, columns id and NL
 add keys to .env (and to github secrets)
 
-
 add script to block in airtable to trigger deployment
 
 find and replace every winke with the name of your new repo
@@ -28,6 +27,7 @@ smooth scroll safari:
 https://dev.to/jonaskuske/comment/8n5j
 
 TODO:
+
 - remove privacy and terms
 
 The mobile work selector offers the same galleries as the desktop project list.

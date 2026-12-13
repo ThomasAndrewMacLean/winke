@@ -14,7 +14,10 @@ const sourcePhotos = (project, indexes) =>
     }));
 
 const allSourcePhotos = (project) =>
-  sourcePhotos(project, (project.pic || []).map((_, index) => index));
+  sourcePhotos(
+    project,
+    (project.pic || []).map((_, index) => index)
+  );
 
 const findProject = (projects, id) =>
   projects.find((project) => project.id === id);
@@ -108,7 +111,9 @@ export const createPortfolio = (rawPics, rawProjects) => {
   const commissionedItems = records
     .filter(
       (project) =>
-        project.category === 'in opdracht' && project.id !== 12 && project.id !== 13
+        project.category === 'in opdracht' &&
+        project.id !== 12 &&
+        project.id !== 13
     )
     .map((project) => ({
       ...project,
@@ -140,7 +145,24 @@ export const createPortfolio = (rawPics, rawProjects) => {
       name: 'Woudloper',
       description: woudloper.description || '',
       category: 'bomen',
-      pic: sourcePhotos(woudloper, [7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6]),
+      pic: sourcePhotos(woudloper, [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+      ]),
     },
     {
       ...mouflon,

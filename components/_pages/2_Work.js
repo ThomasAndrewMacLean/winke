@@ -9,10 +9,10 @@ import { createPortfolio, getImagePath } from '../../utils/portfolio';
 const WorkSection = () => {
   const bomenRaw = useContext(BomenContext);
   const picsRaw = useContext(PictureContext);
-  const portfolio = useMemo(
-    () => createPortfolio(picsRaw, bomenRaw),
-    [picsRaw, bomenRaw]
-  );
+  const portfolio = useMemo(() => createPortfolio(picsRaw, bomenRaw), [
+    picsRaw,
+    bomenRaw,
+  ]);
   const pics = [
     ...portfolio.workItems,
     ...portfolio.landArtItems,
@@ -104,17 +104,25 @@ const WorkSection = () => {
           aria-label="Choose a gallery"
           value={picSelected}
           onChange={(event) =>
-            selectProject(pics.find((project) => String(project.id) === event.target.value))
+            selectProject(
+              pics.find((project) => String(project.id) === event.target.value)
+            )
           }
         >
           <optgroup label="Werk">
-            {portfolio.workItems.concat(portfolio.landArtItems).map((project) => (
-              <option value={project.id} key={project.id}>{project.name}</option>
-            ))}
+            {portfolio.workItems
+              .concat(portfolio.landArtItems)
+              .map((project) => (
+                <option value={project.id} key={project.id}>
+                  {project.name}
+                </option>
+              ))}
           </optgroup>
           <optgroup label="In opdracht">
             {portfolio.commissionedItems.map((project) => (
-              <option value={project.id} key={project.id}>{project.name}</option>
+              <option value={project.id} key={project.id}>
+                {project.name}
+              </option>
             ))}
           </optgroup>
           <optgroup label="Drawings / Studies">
