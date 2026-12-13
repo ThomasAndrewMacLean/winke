@@ -73,7 +73,12 @@ export const createPortfolio = (rawPics, rawProjects) => {
     name: 'Drawings',
     category: 'drawings',
     pic: [
-      ...allSourcePhotos(drawings),
+      ...sourcePhotos(
+        drawings,
+        (drawings.pic || [])
+          .map((_, index) => index)
+          .filter((index) => ![24, 25, 26].includes(index))
+      ),
       ...sourcePhotos(
         termiteMountain,
         (termiteMountain.pic || [])
@@ -135,7 +140,7 @@ export const createPortfolio = (rawPics, rawProjects) => {
       name: 'Woudloper',
       description: woudloper.description || '',
       category: 'bomen',
-      pic: sourcePhotos(woudloper, Array.from({ length: 16 }, (_, i) => i)),
+      pic: sourcePhotos(woudloper, [7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6]),
     },
     {
       ...mouflon,

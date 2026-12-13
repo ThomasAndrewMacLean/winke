@@ -30,8 +30,7 @@ https://dev.to/jonaskuske/comment/8n5j
 TODO:
 - remove privacy and terms
 
-The mobile work carousel includes every image from the desktop galleries, in
-desktop list order: work, project galleries, commissioned work, then studies.
-Images within each gallery retain their original order.
+The mobile work selector offers the same galleries as the desktop project list.
+The carousel shows every image from the selected gallery in the same order.
 Each mobile image always shows its title and description underneath, without
 requiring a tap.

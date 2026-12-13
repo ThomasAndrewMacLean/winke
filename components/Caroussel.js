@@ -33,6 +33,7 @@ const Caroussel = ({ projects }) => {
     if (firstRef.current) {
       observer.observe(firstRef.current);
     }
+    return () => observer.disconnect();
   }, [firstRef]);
 
   const [showNextArrow, setShowNextArrow] = useState(true);
@@ -59,6 +60,7 @@ const Caroussel = ({ projects }) => {
     if (lastRef.current) {
       observer.observe(lastRef.current);
     }
+    return () => observer.disconnect();
   }, [lastRef]);
 
   const scrollNext = () => {

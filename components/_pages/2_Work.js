@@ -98,7 +98,32 @@ const WorkSection = () => {
       )}
       <PageTitle titleName="workTitle"></PageTitle>
 
-      <Caroussel projects={pics} />
+      <MobileSelector>
+        <select
+          id="mobile-project"
+          aria-label="Choose a gallery"
+          value={picSelected}
+          onChange={(event) =>
+            selectProject(pics.find((project) => String(project.id) === event.target.value))
+          }
+        >
+          <optgroup label="Werk">
+            {portfolio.workItems.concat(portfolio.landArtItems).map((project) => (
+              <option value={project.id} key={project.id}>{project.name}</option>
+            ))}
+          </optgroup>
+          <optgroup label="In opdracht">
+            {portfolio.commissionedItems.map((project) => (
+              <option value={project.id} key={project.id}>{project.name}</option>
+            ))}
+          </optgroup>
+          <optgroup label="Drawings / Studies">
+            <option value={portfolio.drawingsGallery.id}>Drawings</option>
+            <option value={portfolio.studies.id}>Studies</option>
+          </optgroup>
+        </select>
+      </MobileSelector>
+      <Caroussel key={selectedProject.id} projects={[selectedProject]} />
       <Big>
         <Uitleg>
           <h4>{selectedProject.name}</h4>
@@ -204,6 +229,20 @@ const WorkSection = () => {
     </Section>
   );
 };
+const MobileSelector = styled.div`
+  display: none;
+  @media (max-width: ${(props) => props.theme.medium}) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 2rem 0 1rem;
+    select {
+      width: 100%;
+      padding: 0.65rem;
+      font: inherit;
+    }
+  }
+`;
 const PreviousButton = styled.button`
   z-index: 9;
   color: white;
